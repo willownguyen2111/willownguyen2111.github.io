@@ -39,6 +39,9 @@
 :root {
   --md-text-font: "IBM Plex Sans";
   --md-code-font: "JetBrains Mono";
+  --neo-title-pink: #c9298c;
+  --neo-title-cyan: #78fae6;
+  --neo-title-shadow: #56002a;
 }
 
 .pixel-title {
@@ -53,8 +56,27 @@
   margin-bottom: 0.55em;
 }
 
+:is(.md-typeset h1, .md-header__topic > .md-ellipsis) {
+  /* Eight one-pixel edges and two hard steps give the titles a pixel outline. */
+  text-shadow:
+    -1px -1px var(--neo-title-pink),
+    0 -1px var(--neo-title-pink),
+    1px -1px var(--neo-title-pink),
+    -1px 0 var(--neo-title-pink),
+    1px 0 var(--neo-title-cyan),
+    -1px 1px var(--neo-title-cyan),
+    0 1px var(--neo-title-cyan),
+    1px 1px var(--neo-title-cyan),
+    2px 2px var(--neo-title-shadow),
+    3px 3px var(--neo-title-shadow);
+}
+
+.md-typeset h1 .headerlink {
+  text-shadow: none;
+}
+
 [data-md-color-scheme="slate"] {
-  --neo-background: #12173d;
+  --neo-background: #000000;
   --neo-surface: #293268;
   --neo-border: #464b8c;
   --neo-text: #c1d9f2;

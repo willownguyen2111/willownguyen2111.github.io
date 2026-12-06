@@ -25,7 +25,7 @@ Build a personal technical blog in English using Zensical’s modern theme. The 
 
 | Role | Color |
 | --- | --- |
-| Background | `#12173D` |
+| Background | `#000000` |
 | Surface | `#293268` |
 | Border | `#464B8C` |
 | Text | `#C1D9F2` |
@@ -35,8 +35,10 @@ Build a personal technical blog in English using Zensical’s modern theme. The 
 | Links | `#50B9EB` |
 | Code background | `#0A2A33` |
 | Highlight | `#FF6EAF` |
+| Title outline | `#C9298C` and `#78FAE6` |
+| Title shadow | `#56002A` |
 
-Default to dark mode. Use IBM Plex Sans for body text and JetBrains Mono for code. Apply Pixelify Sans through `.pixel-title` only for special titles, such as the site title, home hero, and TIL. Use subtle CSS-only pixel stars, hard shadows, and zero border radius on code blocks and admonitions. Keep custom CSS in `docs/stylesheets/extra.css` and register it via `extra_css`. Inspect the modern theme’s rendered variables and leave installed theme files untouched. Tell the author before falling back to the classic theme. Verify body text contrast of at least 4.5:1, readable code, mobile layout, and one `.pixel-title` example on the home page.
+Default to dark mode with a black page background. Use IBM Plex Sans for body text and JetBrains Mono for code. Apply Pixelify Sans through `.pixel-title` only for special titles, such as the site title, home hero, and TIL. Give the site name and page titles a crisp pink and cyan outline with a deep plum shadow. Use subtle CSS-only pixel stars, hard shadows, and zero border radius on code blocks and admonitions. Keep custom CSS in `docs/stylesheets/extra.css` and register it via `extra_css`. Inspect the modern theme’s rendered variables and leave installed theme files untouched. Tell the author before falling back to the classic theme. Verify body text contrast of at least 4.5:1, readable code, mobile layout, and one `.pixel-title` example on the home page.
 
 ## Phase checklist
 

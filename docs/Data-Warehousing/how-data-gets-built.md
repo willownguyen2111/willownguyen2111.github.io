@@ -1,0 +1,21 @@
+# How data gets built: a map
+
+When I look at a dashboard, I want to know where its numbers came from and how they changed along the way. Here’s one possible path for a fictional lending dataset.
+
+```mermaid
+graph TD
+  Source[Source systems] --> Ingestion[Ingestion]
+  Ingestion --> Warehouse[Warehouse]
+  Warehouse --> Marts[Data marts]
+  Marts --> BI[BI and reporting]
+```
+
+1. **Source systems** record events such as a loan application or a payment.
+2. **Ingestion** copies those records into an analytics environment. A pipeline might load a batch once a day or send changes as they happen.
+3. **Warehouse** stores data for analysis. Transformations can standardize timestamps and turn records from different sources into tables that can be joined.
+4. **Data marts** organize data for a particular subject or use case. A payments mart could have one row per day and loan type.
+5. **BI and reporting** use those datasets to answer questions, such as how much was repaid each day.
+
+In ETL, transformation happens before loading into the target. In ELT, it happens after loading. The diagram follows one route through a mart, and a BI tool can also query warehouse tables directly. [BigQuery guide to loading and transforming data](https://docs.cloud.google.com/bigquery/docs/load-transform-export-intro)
+
+**TODO** Sketch the fictional payments mart and define what one row represents. Follow a late payment through a second pipeline run.

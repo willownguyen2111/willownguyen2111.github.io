@@ -1,7 +1,7 @@
 [project]
-site_url = "https://www.example.com/"
-site_name = "Documentation"
-# site_description = "Your project description"
+site_url = "https://willownguyen2111.github.io"
+site_name = "Willow’s Universe"
+site_description = "An engineering notebook on data, systems, and what I learn along the way."
 # site_author = "Your name"
 
 # copyright = "Copyright &copy; 2026 Your name"
@@ -11,8 +11,32 @@ site_name = "Documentation"
 # edit_uri = "edit/main/docs/"
 
 nav = [
-  { "Get started" = "index.md" },
-  { "Markdown in 5min" = "markdown.md" },
+  { "Home" = "index.md" },
+  { "About" = "about.md" },
+  { "Databases" = [
+    "Databases/index.md",
+    { "SQL joins reference" = "Databases/sql-joins.md" },
+  ] },
+  { "Data Warehousing" = [
+    "Data-Warehousing/index.md",
+    { "How data gets built: a map" = "Data-Warehousing/how-data-gets-built.md" },
+  ] },
+  { "CLI & Linux" = [
+    "CLI-Linux/index.md",
+    { "Linux CLI cheatsheet" = "CLI-Linux/linux-cli-cheatsheet.md" },
+    { "Crontab basics" = "CLI-Linux/crontab-basics.md" },
+  ] },
+  { "Operating Systems" = [
+    "OS/index.md",
+    { "OS fundamentals" = "OS/fundamentals.md" },
+  ] },
+  { "Programming" = [
+    "Programming/index.md",
+    { "OOP overview" = "Programming/oop-overview.md" },
+    { "Python" = "Programming/python.md" },
+  ] },
+  { "Explorations" = "Explorations/index.md" },
+  { "TIL" = "TIL/index.md" },
 ]
 
 # extra_css = ["stylesheets/extra.css"]

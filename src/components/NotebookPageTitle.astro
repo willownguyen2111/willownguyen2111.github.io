@@ -1,0 +1,7 @@
+---
+import DefaultTitle from '@astrojs/starlight/components/PageTitle.astro';
+
+const { pathname } = Astro.url;
+---
+
+{pathname === '/TIL/' ? <div class="pixel-title"><DefaultTitle /></div> : pathname !== '/' && <DefaultTitle />}

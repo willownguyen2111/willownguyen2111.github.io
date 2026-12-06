@@ -1,0 +1,71 @@
+---
+import { joinExample } from './join-example';
+
+const initial = joinExample('left', 'none');
+---
+
+<join-lab class="join-lab">
+  <div class="lab-controls">
+    <label>
+      Join type
+      <select data-join-kind>
+        <option value="left">LEFT JOIN</option>
+        <option value="inner">INNER JOIN</option>
+      </select>
+    </label>
+    <label>
+      Place the filter <code>loan_id &gt; 101</code>
+      <select data-filter-placement>
+        <option value="none">No filter</option>
+        <option value="on">Filter in ON</option>
+        <option value="where">Filter in WHERE</option>
+      </select>
+    </label>
+  </div>
+  <div class="lab-split">
+    <div class="lab-query">
+      <pre><code data-query>{initial.query}</code></pre>
+    </div>
+    <div class="lab-result">
+      <p data-status aria-live="polite">{initial.rows.length} rows returned</p>
+      <table>
+        <thead><tr><th scope="col">Customer</th><th scope="col">Loan</th></tr></thead>
+        <tbody data-rows>
+          {initial.rows.map(({ customerId, loanId }) => (
+            <tr><td>{customerId}</td><td>{loanId ?? 'NULL'}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</join-lab>
+
+<script>
+  import { joinExample, type FilterPlacement, type JoinKind } from './join-example';
+
+  class JoinLab extends HTMLElement {
+    connectedCallback() {
+      const kind = this.querySelector<HTMLSelectElement>('[data-join-kind]');
+      const filter = this.querySelector<HTMLSelectElement>('[data-filter-placement]');
+      const query = this.querySelector('[data-query]');
+      const status = this.querySelector('[data-status]');
+      const rows = this.querySelector('[data-rows]');
+      if (!kind || !filter || !query || !status || !rows || this.dataset.ready) return;
+      this.dataset.ready = 'true';
+
+      this.addEventListener('change', () => {
+        const result = joinExample(kind.value as JoinKind, filter.value as FilterPlacement);
+        query.textContent = result.query;
+        status.textContent = `${result.rows.length} ${result.rows.length === 1 ? 'row' : 'rows'} returned`;
+        rows.replaceChildren(...result.rows.map(({ customerId, loanId }) => {
+          const row = document.createElement('tr');
+          row.insertCell().textContent = String(customerId);
+          row.insertCell().textContent = loanId === null ? 'NULL' : String(loanId);
+          return row;
+        }));
+      });
+    }
+  }
+
+  if (!customElements.get('join-lab')) customElements.define('join-lab', JoinLab);
+</script>

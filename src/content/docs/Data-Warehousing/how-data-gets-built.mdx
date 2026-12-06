@@ -1,0 +1,67 @@
+---
+title: 'How data gets built: a map'
+description: Trace a fictional lending dataset from source systems to a daily repayment report.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import PipelineWalkthrough from '../../../components/PipelineWalkthrough.astro';
+import Formula from '../../../components/Formula.astro';
+
+export const stages = [
+  { title: 'Source systems', description: 'Record events such as a loan application or a payment.' },
+  { title: 'Ingestion', description: 'Copies those records into an analytics environment. A pipeline might load a batch once a day or send changes as they happen.' },
+  { title: 'Warehouse', description: 'Stores data for analysis. Transformations can standardize timestamps and turn records from different sources into tables that can be joined.' },
+  { title: 'Data marts', description: 'Organize data for a particular subject or use case. A payments mart could have one row per day and loan type.' },
+  { title: 'BI and reporting', description: 'Use those datasets to answer questions, such as how much was repaid each day.' },
+];
+
+When I look at a dashboard, I want to know where its numbers came from and how they changed along the way. Here’s one possible path for a fictional lending dataset.
+
+:::tip[Key point]
+When a number looks off, I trace it backwards from the dashboard to the source. At each step I check <mark>what one row represents</mark>.
+:::
+
+## From source to report
+
+<PipelineWalkthrough stages={stages} />
+
+:::note[ETL and ELT]
+In ETL, transformation happens before loading into the target. In ELT, it happens after loading. The diagram follows one route through a mart, and a BI tool can also query warehouse tables directly. [BigQuery guide to loading and transforming data](https://docs.cloud.google.com/bigquery/docs/load-transform-export-intro)
+:::
+
+## Example metric
+
+For the daily repayment total `R`, let `n` be the number of payments assigned to the day and `p_i` the amount of payment `i`. The total is their sum.
+
+<Formula tex={String.raw`R = \sum_{i=1}^{n} p_i`} />
+
+<Tabs>
+<TabItem label="Payment rows">
+
+| Day | Payment | Amount |
+| --- | --- | ---: |
+| Day 1 | 101 | 30 |
+| Day 1 | 102 | 25 |
+| Day 2 | 103 | 12 |
+
+Each row represents one payment in this fictional dataset.
+
+</TabItem>
+<TabItem label="Daily totals">
+
+| Day | Repayment total |
+| --- | ---: |
+| Day 1 | 55 |
+| Day 2 | 12 |
+
+Each row represents one day. The two payments assigned to Day 1 add up to 55.
+
+</TabItem>
+</Tabs>
+
+<details class="notebook-exercise">
+<summary>Try it</summary>
+
+**TODO** Sketch the fictional payments mart and define what one row represents. Follow a late payment through a second pipeline run.
+
+</details>

@@ -1,0 +1,40 @@
+---
+const topics = [
+  { title: 'SQL joins', href: '/Databases/sql-joins/', description: 'Follow the rows through a join.', color: 'teal' },
+  { title: 'CLI & Linux', href: '/CLI-Linux/', description: 'Work with files, logs, and scheduled jobs.', color: 'blue' },
+  { title: 'TIL', href: '/TIL/', description: 'Browse quick notes worth coming back to.', color: 'pink' },
+];
+---
+
+<div class="home-arcade">
+  <div class="arcade-window">
+    <div class="arcade-chrome" aria-hidden="true"></div>
+    <div class="arcade-hero">
+      <div class="arcade-copy">
+        <h1 id="_top" class="pixel-title">Willow’s Universe</h1>
+        <p>I’m Willow, a data analyst learning how data gets built. This is where I keep my SQL notes, small experiments, and questions about the systems behind a report.</p>
+        <div class="arcade-actions">
+          <a class="arcade-button primary" href="/Databases/sql-joins/#join-lab">Play with a SQL join</a>
+          <a class="arcade-button" href="/Data-Warehousing/how-data-gets-built/">Explore the data map</a>
+        </div>
+      </div>
+      <figure class="arcade-art">
+        <img src="/assets/images/willow-terminal-teal.webp" width="768" height="576" alt="Pixel-art programmer working at a CRT with teal charts" fetchpriority="high" />
+      </figure>
+    </div>
+  </div>
+
+  <section class="arcade-topics" aria-labelledby="start-here">
+    <h2 id="start-here">Start here</h2>
+    <ul>
+      {topics.map(({ title, href, description, color }) => (
+        <li>
+          <a class:list={['arcade-card', color]} href={href}>
+            <strong>{title}</strong>
+            <span>{description}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</div>

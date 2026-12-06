@@ -1,0 +1,18 @@
+---
+interface Props {
+  stages: { title: string; description: string }[];
+}
+
+const { stages } = Astro.props;
+---
+
+<ol class="pipeline-steps" aria-label="Stages from source systems to a report">
+  {stages.map(({ title, description }, index) => (
+    <li>
+      <details name="pipeline-stage" open={index === 0}>
+        <summary>{title}</summary>
+        <p>{description}</p>
+      </details>
+    </li>
+  ))}
+</ol>

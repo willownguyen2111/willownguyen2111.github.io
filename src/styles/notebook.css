@@ -1,0 +1,452 @@
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/assets/fonts/ibm-plex-sans.woff2") format("woff2");
+  font-weight: 100 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/assets/fonts/ibm-plex-sans-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/jetbrains-mono-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("/assets/fonts/press-start-2p.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --sl-font: "IBM Plex Sans";
+  --sl-font-mono: "JetBrains Mono";
+  --sl-content-width: 48rem;
+  --sl-sidebar-width: 16rem;
+  --teal: #27d3cb;
+  --teal-mid: #00aaa5;
+  --pink: #ff6eaf;
+  --pale-pink: #ffa5d5;
+  --pink-ink: #c9298c;
+  --cyan-ink: #78fae6;
+  --plum-shadow: #56002a;
+  --panel: #101225;
+  --panel-bar: #23264d;
+  --panel-stroke: #464b8c;
+  --panel-text: #c1d9f2;
+  --notebook-surface: #101225;
+  --notebook-stroke: #464b8c;
+  --notebook-teal: #27d3cb;
+  --notebook-rose: #ffa5d5;
+  --notebook-shadow: 3px 3px 0 var(--panel-bar);
+}
+
+:root[data-theme='dark'] {
+  --sl-color-black: #000;
+  --sl-color-white: #fff;
+  --sl-color-gray-1: #e0ebf8;
+  --sl-color-gray-2: #c1d9f2;
+  --sl-color-gray-3: #909edd;
+  --sl-color-gray-4: #676ea6;
+  --sl-color-gray-5: #464b8c;
+  --sl-color-gray-6: #181d39;
+  --sl-color-bg-nav: #293268;
+  --sl-color-bg-sidebar: #0b0c18;
+  --sl-color-bg-inline-code: #0a2a33;
+  --sl-color-accent-low: #123132;
+  --sl-color-accent: #00aaa5;
+  --sl-color-accent-high: #27d3cb;
+  --sl-color-text-invert: #101225;
+  --sl-color-hairline-light: #464b8c;
+  --sl-shadow-sm: 2px 2px 0 #293268;
+  --sl-shadow-md: 3px 3px 0 #293268;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #d9f5f3;
+  --sl-color-accent: #006b67;
+  --sl-color-accent-high: #004d4a;
+  --notebook-surface: #f6f7fb;
+  --notebook-stroke: #b3b9d5;
+  --notebook-teal: #006b67;
+  --notebook-rose: #a82e66;
+  --notebook-shadow: 3px 3px 0 #d4daec;
+}
+
+[data-theme='dark'] main {
+  background-image:
+    conic-gradient(at 2px 2px, transparent 0 75%, rgb(193 217 242 / 16%) 0),
+    conic-gradient(at 1px 1px, transparent 0 75%, rgb(39 211 203 / 23%) 0);
+  background-position: 3rem 2rem, 6rem 7rem;
+  background-size: 10rem 12rem, 7rem 9rem;
+}
+
+.sidebar-content a[aria-current='page'] {
+  background-color: var(--sl-color-accent-low);
+  color: var(--sl-color-accent-high);
+  border-radius: 0;
+}
+
+.pixel-title {
+  font-family: "Press Start 2P", var(--__sl-font);
+  font-weight: 400;
+}
+
+.notebook-title {
+  min-width: 0;
+}
+
+.notebook-title .site-title {
+  color: var(--sl-color-white);
+  font: inherit;
+  font-size: clamp(0.55rem, 1vw, 0.83rem);
+  line-height: 1.6;
+}
+
+.notebook-title .site-title span {
+  padding: 0.2rem;
+  text-overflow: ellipsis;
+}
+
+[data-theme='dark'] :is(.notebook-title .site-title, main h1) {
+  text-shadow: -1px -1px var(--pink-ink), -1px 0 var(--pink-ink),
+    1px 1px var(--cyan-ink), 2px 2px var(--plum-shadow), 3px 3px var(--plum-shadow);
+}
+
+.pixel-title h1 {
+  font-weight: 400;
+}
+
+.sl-container:has(.home-arcade) {
+  max-width: 65rem;
+}
+
+main:has(.home-arcade) > .content-panel:has(> .sl-container:empty) {
+  display: none;
+}
+
+.home-arcade {
+  container-type: inline-size;
+}
+
+.arcade-window {
+  background-color: var(--panel);
+  border: 1px solid var(--panel-stroke);
+  box-shadow: 6px 6px 0 var(--plum-shadow);
+  color: var(--panel-text);
+}
+
+.arcade-chrome {
+  display: flex;
+  align-items: center;
+  min-height: 1.45rem;
+  padding-inline: 0.72rem;
+  border-bottom: 1px solid var(--panel-stroke);
+  background: var(--panel-bar);
+}
+
+.arcade-chrome::before {
+  width: 0.33rem;
+  height: 0.33rem;
+  background: var(--pink);
+  box-shadow: 0.62rem 0 0 var(--teal), 1.24rem 0 0 var(--teal-mid);
+  content: "";
+}
+
+.arcade-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.11fr) minmax(0, 1fr);
+  gap: clamp(1rem, 4cqi, 2.4rem);
+  align-items: center;
+  padding: clamp(1rem, 4cqi, 2.5rem);
+}
+
+.arcade-copy {
+  container-type: inline-size;
+}
+
+.arcade-copy h1 {
+  color: #fff;
+  font-size: clamp(1rem, 10.5cqi, 2.55rem);
+  line-height: 1.45;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  text-shadow: -1px -1px var(--pink-ink), -1px 0 var(--pink-ink),
+    1px 1px var(--cyan-ink), 2px 2px var(--plum-shadow), 3px 3px var(--plum-shadow);
+  margin: 0 0 0.8rem;
+}
+
+.arcade-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.15rem;
+}
+
+.sl-markdown-content .arcade-button {
+  border: 1px solid var(--teal);
+  box-shadow: 3px 3px 0 var(--panel-stroke);
+  color: var(--teal);
+  display: inline-block;
+  font-weight: 700;
+  line-height: 1.3;
+  padding: 0.6rem 0.75rem;
+  text-decoration: none;
+}
+
+.sl-markdown-content .arcade-button.primary {
+  background: var(--pale-pink);
+  border-color: var(--pale-pink);
+  color: #101225;
+}
+
+.sl-markdown-content .arcade-button:is(:hover, :focus-visible) {
+  background: var(--teal);
+  color: #101225;
+}
+
+.arcade-art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  min-width: 0;
+  background-color: #090d20;
+  background-image: linear-gradient(to right, rgb(39 211 203 / 10%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(39 211 203 / 10%) 1px, transparent 1px);
+  background-size: 16px 16px;
+  border: 1px solid var(--panel-stroke);
+  box-shadow: 3px 3px 0 var(--panel-bar);
+}
+
+.arcade-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.arcade-topics {
+  margin-top: 2rem;
+}
+
+.arcade-topics h2 {
+  font-size: 1.45rem;
+}
+
+.sl-markdown-content .arcade-topics ul {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+}
+
+.sl-markdown-content .arcade-topics li {
+  display: flex;
+  margin: 0;
+}
+
+.sl-markdown-content .arcade-card {
+  --card-accent: var(--teal);
+  display: grid;
+  gap: 0.35rem;
+  width: 100%;
+  position: relative;
+  padding: 0.88rem;
+  border: 1px solid var(--panel-stroke);
+  border-block-start: 2px solid var(--card-accent);
+  background: var(--panel);
+  box-shadow: 3px 3px 0 var(--panel-bar);
+  color: var(--panel-text);
+  text-decoration: none;
+}
+
+.sl-markdown-content .arcade-card.blue { --card-accent: #64cce8; }
+.sl-markdown-content .arcade-card.pink { --card-accent: var(--pink); }
+
+.arcade-card strong {
+  padding-inline-end: 1rem;
+  color: var(--card-accent);
+}
+
+.arcade-card span { font-size: 0.9rem; }
+
+.arcade-card::after {
+  position: absolute;
+  inset-block-start: 1.1rem;
+  inset-inline-end: 0.8rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  background: var(--card-accent);
+  clip-path: polygon(0 40%, 40% 40%, 40% 10%, 60% 10%, 60% 25%, 80% 25%, 80% 40%, 100% 40%, 100% 60%, 80% 60%, 80% 75%, 60% 75%, 60% 90%, 40% 90%, 40% 60%, 0 60%);
+  content: "";
+}
+
+.sl-markdown-content .arcade-card:is(:hover, :focus-visible) {
+  border-color: var(--card-accent);
+  background: var(--panel-bar);
+}
+
+.sl-markdown-content :is(.arcade-button, .arcade-card):focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+@container (max-width: 34rem) {
+  .arcade-hero,
+  .sl-markdown-content .arcade-topics ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .arcade-art {
+    justify-self: center;
+    max-width: 24rem;
+    width: 100%;
+  }
+}
+
+.sl-markdown-content :is(.starlight-aside, .notebook-exercise, .pipeline-steps details, .join-lab) {
+  --panel-accent: var(--notebook-teal);
+  background: var(--notebook-surface);
+  border: 1px solid var(--notebook-stroke);
+  border-inline-start: 3px solid var(--panel-accent);
+  box-shadow: var(--notebook-shadow);
+  color: var(--sl-color-text);
+}
+
+.sl-markdown-content .starlight-aside:is(.starlight-aside--tip, .starlight-aside--caution, .starlight-aside--danger) {
+  --panel-accent: var(--notebook-rose);
+}
+
+.starlight-aside__title, .starlight-aside__content a {
+  color: var(--panel-accent);
+}
+
+.starlight-aside__title .starlight-aside__icon { display: none; }
+
+.starlight-aside__title::before {
+  background: var(--panel-accent);
+  width: 0.72rem;
+  height: 0.72rem;
+  clip-path: polygon(0 0, 70% 0, 70% 20%, 100% 20%, 100% 100%, 0 100%);
+  content: "";
+}
+
+.starlight-aside--tip .starlight-aside__title::before {
+  clip-path: polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%);
+}
+
+.sl-markdown-content mark {
+  background-color: var(--pale-pink);
+  color: #101225;
+}
+
+.sl-markdown-content :is(.notebook-exercise, .pipeline-steps details) {
+  border-radius: 0;
+  padding: 0.72rem 0.9rem;
+}
+
+.sl-markdown-content :is(.notebook-exercise, .pipeline-steps details) > summary {
+  color: var(--panel-accent);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.sl-markdown-content .pipeline-steps > li + li {
+  margin-block-start: 0.72rem;
+}
+
+.sl-markdown-content .pipeline-steps > li::marker {
+  color: var(--notebook-teal);
+  font-family: var(--__sl-font-mono);
+}
+
+.notebook-formula {
+  overflow-x: auto;
+}
+
+.sl-markdown-content .join-lab {
+  display: block;
+  padding: clamp(0.75rem, 3vw, 1.3rem);
+}
+
+.lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.sl-markdown-content .lab-controls label {
+  flex: 1 1 12rem;
+  min-width: 0;
+  margin: 0;
+  font-weight: 600;
+}
+
+.lab-controls select {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.45rem;
+  border: 1px solid var(--notebook-stroke);
+  border-radius: 0;
+  background: var(--sl-color-bg);
+  color: var(--sl-color-text);
+  font: inherit;
+}
+
+.lab-controls select:focus-visible {
+  outline: 2px solid var(--panel-accent);
+  outline-offset: 2px;
+}
+
+.lab-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+
+.lab-query pre {
+  background: var(--sl-color-bg-inline-code);
+  border: 1px solid var(--notebook-stroke);
+  margin: 0;
+  overflow-x: auto;
+  padding: 0.75rem;
+}
+
+.lab-query pre > code {
+  background: transparent;
+  padding: 0;
+}
+
+.lab-result [data-status] {
+  color: var(--notebook-teal);
+  font-weight: 700;
+  margin: 0 0 0.3rem;
+}
+
+.sl-markdown-content .lab-result table {
+  display: table;
+  width: 100%;
+  margin: 0;
+}

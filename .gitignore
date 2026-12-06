@@ -1,8 +1,13 @@
 /.venv/
 /.cache/
+/.astro/
+/.tools/
+/dist/
+/node_modules/
 /site/
 __pycache__/
 /Willow-Universe-Contributor-Guide.docx
+/Willow-Universe-Astro-MDX-Guide.docx
 
 .DS_Store
 Thumbs.db

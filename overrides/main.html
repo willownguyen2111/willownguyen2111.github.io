@@ -1,6 +1,0 @@
-{% extends "base.html" %}
-
-{% block header %}
-  {# The site-name topic has no data-md-component attribute. #}
-  {{ super() | replace('<div class="md-header__topic">', '<div class="md-header__topic pixel-title">') | safe }}
-{% endblock %}

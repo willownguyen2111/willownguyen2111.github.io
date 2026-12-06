@@ -26,4 +26,6 @@ run.record_row()
 print(run.row_count())  # 1
 ```
 
-**TODO** Try the same example as a function and note what changes when there’s no state to carry between calls.
+??? example "Try it"
+
+    **TODO** Try the same example as a function and note what changes when there’s no state to carry between calls.

@@ -7,4 +7,6 @@ I think about an operating system in terms of what happens when a program runs a
 - **Virtual memory.** A process uses virtual addresses. The system maps those addresses to physical memory as needed and controls access to memory pages. [Linux kernel documentation on memory concepts](https://docs.kernel.org/admin-guide/mm/concepts.html)
 - **Files and I/O.** On Linux, programs use file descriptors to read and write open files and resources such as pipes. The kernel handles the underlying operations.
 
-**TODO** Trace a tiny command from the shell starting a process through opening a file and reading its contents.
+??? example "Try it"
+
+    **TODO** Trace a tiny command from the shell starting a process through opening a file and reading its contents.

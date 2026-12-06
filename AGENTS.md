@@ -31,14 +31,16 @@ Build a personal technical blog in English using Zensical’s modern theme. The 
 | Text | `#C1D9F2` |
 | Strong text | `#FFFFFF` |
 | Muted text | `#909EDD` |
-| Accent | `#8CFF9B` |
+| Teal accent | `#27D3CB` |
+| Teal accents for diagrams and light mode | `#00AAA5`, `#008782` |
 | Links | `#50B9EB` |
 | Code background | `#0A2A33` |
 | Highlight | `#FF6EAF` |
+| Pink accents | `#E54286`, `#FFA5D5` |
 | Title outline | `#C9298C` and `#78FAE6` |
 | Title shadow | `#56002A` |
 
-Default to dark mode with a black page background. Use IBM Plex Sans for body text and JetBrains Mono for code. Apply Press Start 2P through `.pixel-title` only for special titles, such as the site title, home hero, and TIL. Give the site name and page titles a crisp pink and cyan outline with a deep plum shadow. The homepage uses a retro terminal window, original pixel art, and links to the notebook’s topics. Use subtle CSS-only pixel stars, hard shadows, and zero border radius on code blocks and admonitions. Keep custom CSS in `docs/stylesheets/extra.css` and register it via `extra_css`. Inspect the modern theme’s rendered variables and leave installed theme files untouched. Tell the author before falling back to the classic theme. Verify body text contrast of at least 4.5:1, readable code, mobile layout, and one `.pixel-title` example on the home page.
+Default to dark mode with a black page background and teal and pink accents. Use IBM Plex Sans for body text and JetBrains Mono for code. Apply Press Start 2P through `.pixel-title` only for special titles, such as the site title, home hero, and TIL. Give the site name and page titles a crisp pink and cyan outline with a deep plum shadow. The homepage uses a retro terminal window, original pixel art, and links to the notebook’s topics. Use subtle CSS-only pixel stars, hard shadows, and square code blocks. Use pixel-style callouts for context, key points, cautions, and exercises where they help a reader. Keep custom CSS in `docs/stylesheets/extra.css` and register it via `extra_css`. Inspect the modern theme’s rendered variables and leave installed theme files untouched. Tell the author before falling back to the classic theme. Verify body text contrast of at least 4.5:1, readable code, mobile layout, and one `.pixel-title` example on the home page.
 
 ## Phase checklist
 

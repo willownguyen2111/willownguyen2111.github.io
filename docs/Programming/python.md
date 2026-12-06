@@ -10,4 +10,6 @@ def count_paid(statuses: list[str]) -> int:
 print(count_paid(["paid", "open", "paid"]))  # 2
 ```
 
-**TODO** Try an empty list and a list with no paid entries. Write down the expected count before running each one.
+??? example "Try it"
+
+    **TODO** Try an empty list and a list with no paid entries. Write down the expected count before running each one.

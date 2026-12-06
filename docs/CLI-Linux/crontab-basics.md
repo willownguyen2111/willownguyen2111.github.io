@@ -8,6 +8,12 @@ A user crontab entry starts with five time fields, ordered by minute, hour, day 
 0 8 * * 1-5 /bin/sh "$HOME/notebook/check.sh" >> "$HOME/notebook/check.log" 2>&1
 ```
 
-This example runs at 08:00 on weekdays in the timezone cron uses for the entry. `>>` appends standard output to the log, and `2>&1` sends standard error there too. I use explicit paths because a scheduled job can start with a different working directory or environment than my interactive shell. [Cronie crontab manual](https://github.com/cronie-crond/cronie/blob/master/man/crontab.5)
+This example runs at 08:00 on weekdays in the timezone cron uses for the entry. `>>` appends standard output to the log, and `2>&1` sends standard error there too.
 
-**TODO** Write a tiny `check.sh`, run it manually, and compare its output with a scheduled run in a practice environment.
+!!! note "Use explicit paths"
+
+    I use explicit paths because a scheduled job can start with a different working directory or environment than my interactive shell. [Cronie crontab manual](https://github.com/cronie-crond/cronie/blob/master/man/crontab.5)
+
+??? example "Try it"
+
+    **TODO** Write a tiny `check.sh`, run it manually, and compare its output with a scheduled run in a practice environment.

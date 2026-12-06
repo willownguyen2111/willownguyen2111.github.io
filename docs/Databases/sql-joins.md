@@ -24,6 +24,12 @@ LEFT JOIN loans AS l ON c.customer_id = l.customer_id
 ORDER BY c.customer_id, l.loan_id;
 ```
 
-Customer `1` has two rows, customer `2` has one, and customer `3` has one with a `NULL` loan ID. To keep customers with no qualifying loan, put loan-side conditions in `ON`. A `WHERE` condition such as `l.loan_id > 101` drops the unmatched customer. [PostgreSQL documentation on joined tables](https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN)
+Customer `1` has two rows, customer `2` has one, and customer `3` has one with a `NULL` loan ID.
 
-**TODO** Try filtering the same example with `ON` and `WHERE` and write down which customer IDs remain.
+!!! warning "Watch where you filter"
+
+    To keep customers with no qualifying loan, put loan-side conditions in `ON`. A `WHERE` condition such as `l.loan_id > 101` drops the unmatched customer. [PostgreSQL documentation on joined tables](https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN)
+
+??? example "Try it"
+
+    **TODO** Try filtering the same example with `ON` and `WHERE` and write down which customer IDs remain.

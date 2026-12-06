@@ -1,6 +1,8 @@
 /.venv/
+/.cache/
 /site/
 __pycache__/
+/Willow-Universe-Contributor-Guide.docx
 
 .DS_Store
 Thumbs.db

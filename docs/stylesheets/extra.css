@@ -42,6 +42,16 @@
   --neo-title-pink: #c9298c;
   --neo-title-cyan: #78fae6;
   --neo-title-shadow: #56002a;
+  --neo-teal: #27d3cb;
+  --neo-teal-mid: #00aaa5;
+  --neo-teal-deep: #008782;
+  --neo-rose: #e54286;
+  --neo-pink-light: #ffa5d5;
+  --neo-pink: #ff6eaf;
+  --neo-panel: #101225;
+  --callout-surface: #f6f7fb;
+  --callout-teal: var(--neo-teal-deep);
+  --callout-pink: var(--neo-rose);
 }
 
 .pixel-title {
@@ -88,10 +98,13 @@
   --neo-text: #c1d9f2;
   --neo-strong: #ffffff;
   --neo-muted: #909edd;
-  --neo-accent: #8cff9b;
+  --neo-accent: var(--neo-teal);
   --neo-link: #50b9eb;
   --neo-code: #0a2a33;
-  --neo-highlight: #ff6eaf;
+  --neo-highlight: var(--neo-pink);
+  --callout-surface: var(--neo-panel);
+  --callout-teal: var(--neo-teal);
+  --callout-pink: var(--neo-pink-light);
 
   --md-default-bg-color: var(--neo-background);
   --md-default-bg-color--light: var(--neo-surface);
@@ -128,6 +141,8 @@
   --md-code-hl-string-color: var(--neo-accent);
   --md-code-hl-variable-color: var(--neo-strong);
   --md-admonition-fg-color: var(--neo-text);
+  --md-mermaid-node-fg-color: var(--neo-teal-mid);
+  --md-mermaid-edge-color: var(--neo-teal);
 }
 
 /* Override the modern theme's generic shadow scales in both schemes. */
@@ -168,10 +183,48 @@ body[data-md-color-scheme] {
   border-radius: 0;
 }
 
-[data-md-color-scheme="slate"] .md-typeset :is(.admonition, details) {
-  background-color: var(--neo-surface);
-  border: 1px solid var(--neo-border);
+[data-md-color-scheme] .md-typeset :is(.admonition, details) {
+  --callout-accent: var(--callout-teal);
+  --callout-glyph: polygon(0 0, 65% 0, 65% 15%, 85% 15%, 85% 35%, 100% 35%, 100% 100%, 0 100%);
+  background-color: var(--callout-surface);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-inline-start: 3px solid var(--callout-accent);
   box-shadow: var(--md-shadow-z1);
+  font-size: 0.72rem;
+}
+
+.md-typeset :is(.admonition, details):is(.tip, .success) {
+  --callout-accent: var(--callout-pink);
+  --callout-glyph: polygon(40% 0, 60% 0, 60% 30%, 70% 30%, 70% 40%, 100% 40%, 100% 60%, 70% 60%, 70% 70%, 60% 70%, 60% 100%, 40% 100%, 40% 70%, 30% 70%, 30% 60%, 0 60%, 0 40%, 30% 40%, 30% 30%, 40% 30%);
+}
+
+.md-typeset :is(.admonition, details):is(.warning, .danger, .failure, .bug) {
+  --callout-accent: var(--neo-rose);
+  --callout-glyph: polygon(40% 0, 60% 0, 60% 25%, 75% 25%, 75% 50%, 90% 50%, 90% 75%, 100% 75%, 100% 100%, 0 100%, 0 75%, 10% 75%, 10% 50%, 25% 50%, 25% 25%, 40% 25%);
+}
+
+[data-md-color-scheme] .md-typeset :is(.admonition, details) > :is(.admonition-title, summary)::before {
+  -webkit-mask-image: none;
+  background-color: var(--callout-accent);
+  clip-path: var(--callout-glyph);
+  height: 0.7rem;
+  mask-image: none;
+  top: 0.2rem;
+  width: 0.7rem;
+}
+
+.md-typeset details > summary::after {
+  background-color: var(--callout-accent, currentcolor);
+}
+
+.md-typeset .notebook-diagram {
+  background: var(--callout-surface);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  box-shadow: var(--md-shadow-z1);
+  margin-block: 1rem;
+  overflow: auto;
+  padding: 0.85rem;
+  text-align: center;
 }
 
 [data-md-color-scheme="slate"] .md-typeset .highlight pre {
@@ -189,13 +242,12 @@ body[data-md-color-scheme] {
 
 /* Homepage window and topic links. */
 .home-landing {
-  --home-panel: #101225;
+  --home-panel: var(--neo-panel);
   --home-bar: #23264d;
   --home-border: #464b8c;
   --home-text: #c1d9f2;
-  --home-pink: #ff6eaf;
-  --home-mint: #8cff9b;
-  --home-cyan: var(--neo-title-cyan);
+  --home-pink: var(--neo-pink);
+  --home-cyan: var(--neo-teal);
   container-type: inline-size;
 }
 
@@ -217,7 +269,7 @@ body[data-md-color-scheme] {
 
 .home-window-bar::before {
   background: var(--home-pink);
-  box-shadow: 10px 0 0 var(--home-cyan), 20px 0 0 var(--home-mint);
+  box-shadow: 10px 0 0 var(--home-cyan), 20px 0 0 var(--neo-teal-deep);
   content: "";
   height: 5px;
   width: 5px;
@@ -263,8 +315,8 @@ body[data-md-color-scheme] {
 }
 
 .md-typeset .home-button--primary {
-  background: var(--home-mint);
-  border-color: var(--home-mint);
+  background: var(--neo-pink-light);
+  border-color: var(--neo-pink-light);
   color: var(--home-panel);
 }
 
@@ -341,7 +393,7 @@ body[data-md-color-scheme] {
 }
 
 .md-typeset .home-topic--cli {
-  --topic-accent: var(--home-mint);
+  --topic-accent: var(--neo-teal-mid);
 }
 
 .md-typeset .home-topic--til {

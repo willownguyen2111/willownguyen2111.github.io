@@ -22,7 +22,7 @@ I’m Willow, a data analyst learning how data gets built. This is where I keep 
 </div>
 <div class="home-hero-art" markdown="1">
 
-![Pixel-art programmer at a glowing CRT computer](assets/images/willow-terminal.webp)
+![Pixel-art programmer at a glowing CRT computer](assets/images/willow-terminal-teal.webp)
 
 </div>
 </div>

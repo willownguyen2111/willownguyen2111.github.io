@@ -27,4 +27,6 @@ Select-String -LiteralPath 'sample.log' -Pattern 'failed' -SimpleMatch -CaseSens
     Select-Object -ExpandProperty Count
 ```
 
-**TODO** Make a synthetic `sample.log` and try the commands from two different working directories. Compare relative and absolute paths.
+??? example "Try it with a sample log"
+
+    **TODO** Make a synthetic `sample.log` and try the commands from two different working directories. Compare relative and absolute paths.

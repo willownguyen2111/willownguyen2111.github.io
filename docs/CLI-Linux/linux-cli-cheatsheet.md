@@ -17,4 +17,14 @@ The pipe sends the matching lines to `wc -l`, which counts them. [Bash manual on
 grep 'failed' sample.log | wc -l
 ```
 
+## PowerShell on Windows
+
+In PowerShell, I can count matching lines from the same sample log. [PowerShell documentation for Select-String](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/select-string)
+
+```powershell
+Select-String -LiteralPath 'sample.log' -Pattern 'failed' -SimpleMatch -CaseSensitive |
+    Measure-Object |
+    Select-Object -ExpandProperty Count
+```
+
 **TODO** Make a synthetic `sample.log` and try the commands from two different working directories. Compare relative and absolute paths.

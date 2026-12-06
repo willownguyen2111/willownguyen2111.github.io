@@ -39,8 +39,16 @@ nav = [
   { "TIL" = "TIL/index.md" },
 ]
 
-extra_css = ["stylesheets/extra.css"]
-# extra_javascript = ["javascripts/extra.js"]
+# Browser assets from the KaTeX 0.19.1 npm package.
+extra_css = [
+  "assets/katex/katex.min.css",
+  "stylesheets/extra.css",
+]
+extra_javascript = [
+  "assets/katex/katex.min.js",
+  "assets/katex/auto-render.min.js",
+  "javascripts/katex.js",
+]
 
 [project.theme]
 variant = "modern"

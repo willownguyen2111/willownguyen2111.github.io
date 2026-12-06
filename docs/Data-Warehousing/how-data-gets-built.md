@@ -18,4 +18,10 @@ graph TD
 
 In ETL, transformation happens before loading into the target. In ELT, it happens after loading. The diagram follows one route through a mart, and a BI tool can also query warehouse tables directly. [BigQuery guide to loading and transforming data](https://docs.cloud.google.com/bigquery/docs/load-transform-export-intro)
 
+For the daily repayment total `R`, let `n` be the number of payments assigned to the day and `p_i` the amount of payment `i`. The total is their sum.
+
+$$
+R = \sum_{i=1}^{n} p_i
+$$
+
 **TODO** Sketch the fictional payments mart and define what one row represents. Follow a late payment through a second pipeline run.

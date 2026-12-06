@@ -1,4 +1,4 @@
-# Willow’s Universe
+# Willow’s Universe { .pixel-title }
 
 This is my engineering notebook. I’m tracing how data gets built, learning my way around the command line, and writing down the questions I want to come back to.
 

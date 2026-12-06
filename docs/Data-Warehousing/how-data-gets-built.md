@@ -38,6 +38,29 @@ $$
 R = \sum_{i=1}^{n} p_i
 $$
 
+<div class="notebook-lab" markdown="1">
+
+=== "Payment rows"
+
+    | Day | Payment | Amount |
+    | --- | --- | ---: |
+    | Day 1 | 101 | 30 |
+    | Day 1 | 102 | 25 |
+    | Day 2 | 103 | 12 |
+
+    Each row represents one payment in this fictional dataset.
+
+=== "Daily totals"
+
+    | Day | Repayment total |
+    | --- | ---: |
+    | Day 1 | 55 |
+    | Day 2 | 12 |
+
+    Each row represents one day. The two payments assigned to Day 1 add up to 55.
+
+</div>
+
 ??? example "Try it"
 
     **TODO** Sketch the fictional payments mart and define what one row represents. Follow a late payment through a second pipeline run.

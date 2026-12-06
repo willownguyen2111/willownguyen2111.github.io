@@ -10,21 +10,38 @@ Before writing a join, I ask what one row should represent in the result. A cust
 | `FULL OUTER JOIN` | Matching pairs and unmatched rows from both sides, with `NULL` in the columns from the missing side. |
 | `CROSS JOIN` | Every possible pair of rows. |
 
+## Work through a left join
+
 This fictional example keeps every customer, including the one without a loan.
 
-```sql
-WITH customers(customer_id) AS (
-    VALUES (1), (2), (3)
-), loans(loan_id, customer_id) AS (
-    VALUES (101, 1), (102, 1), (103, 2)
-)
-SELECT c.customer_id, l.loan_id
-FROM customers AS c
-LEFT JOIN loans AS l ON c.customer_id = l.customer_id
-ORDER BY c.customer_id, l.loan_id;
-```
+<div class="notebook-lab" markdown="1">
 
-Customer `1` has two rows, customer `2` has one, and customer `3` has one with a `NULL` loan ID.
+=== "SQL query"
+
+    ```sql
+    WITH customers(customer_id) AS (
+        VALUES (1), (2), (3)
+    ), loans(loan_id, customer_id) AS (
+        VALUES (101, 1), (102, 1), (103, 2)
+    )
+    SELECT c.customer_id, l.loan_id
+    FROM customers AS c
+    LEFT JOIN loans AS l ON c.customer_id = l.customer_id
+    ORDER BY c.customer_id, l.loan_id;
+    ```
+
+=== "Result rows"
+
+    | `customer_id` | `loan_id` |
+    | --- | --- |
+    | 1 | 101 |
+    | 1 | 102 |
+    | 2 | 103 |
+    | 3 | `NULL` |
+
+    Customer `1` has two rows, customer `2` has one, and customer `3` has one with a `NULL` loan ID.
+
+</div>
 
 !!! warning "Watch where you filter"
 

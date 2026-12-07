@@ -50,6 +50,7 @@ export default defineConfig({
         ] },
         { label: 'Explorations', link: '/Explorations/' },
         { label: 'TIL', link: '/TIL/' },
+        { label: 'Contributor guide', link: '/contributor-guide/' },
       ],
     }),
   ],

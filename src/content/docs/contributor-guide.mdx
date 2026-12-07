@@ -1,0 +1,248 @@
+---
+title: Contributor guide
+description: Write a new MDX topic, add it to navigation, preview it on Windows, and publish it to Willow’s Universe.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+This walkthrough adds a **Window functions** note under **Databases**. Follow the same steps for a CLI reference, a pipeline walkthrough, or a short TIL.
+
+:::tip[What a new topic needs]
+Create the `.mdx` file first. Add its route to `astro.config.mjs` when it is ready for the sidebar. Add a link in the section overview if it helps readers find the note from there.
+:::
+
+## 1. Open the project
+
+1. In VS Code, choose **File → Open Folder** and open your `my-universe` repository.
+2. Choose **Terminal → New Terminal** and use PowerShell. Run these from the directory containing `package.json` and `astro.config.mjs`.
+
+```powershell
+Get-Location
+Test-Path .\package.json
+git status --short --branch
+```
+
+`Test-Path` should return `True`. Check that you are on `main` and make a note of any existing edits. If the working tree is clean, sync before starting with `git pull --ff-only origin main`. Keep unrelated drafts out of the commit for your new note.
+
+## 2. Create the topic file
+
+Choose the section closest to the question the note answers. Use a descriptive, lowercase, hyphenated filename. Keep the section’s capitalization in both the folder and the URL.
+
+| Topic | Example file under `src/content/docs/` | Public path |
+| --- | --- | --- |
+| SQL | `Databases/window-functions.mdx` | `/Databases/window-functions/` |
+| Pipelines or modeling | `Data-Warehousing/fact-tables.mdx` | `/Data-Warehousing/fact-tables/` |
+| Shell or Linux | `CLI-Linux/working-with-logs.mdx` | `/CLI-Linux/working-with-logs/` |
+| Operating systems | `OS/processes-and-threads.mdx` | `/OS/processes-and-threads/` |
+| Programming | `Programming/python-dictionaries.mdx` | `/Programming/python-dictionaries/` |
+| Experiment or quick note | `Explorations/index.mdx` or `TIL/index.mdx` | `/Explorations/` or `/TIL/` |
+
+The last row shows the existing landing pages. You can add a short entry there or create a separate `.mdx` file and add it to the sidebar. An `index.mdx` file maps to the folder’s URL.
+
+In VS Code’s Explorer, right-click `src/content/docs/Databases/`, choose **New File**, and enter `window-functions.mdx`. Paste this complete example and save it with **Ctrl+S**.
+
+````mdx title="src/content/docs/Databases/window-functions.mdx"
+---
+title: Window functions
+description: Number fictional payments within each account using ROW_NUMBER().
+---
+
+How can I number payments within each account while keeping one row per payment?
+
+:::tip[Key point]
+`PARTITION BY` starts the counter over for each account.
+:::
+
+## Number payments within an account
+
+```sql
+WITH payments(account_id, payment_id, paid_at) AS (
+  VALUES (1, 101, '2026-01-03'),
+         (1, 102, '2026-01-03'),
+         (2, 103, '2026-01-04')
+)
+SELECT account_id, payment_id,
+       ROW_NUMBER() OVER (
+         PARTITION BY account_id
+         ORDER BY paid_at, payment_id
+       ) AS payment_number
+FROM payments
+ORDER BY account_id, payment_number;
+```
+
+| Account | Payment | Payment number |
+| --- | --- | --- |
+| 1 | 101 | 1 |
+| 1 | 102 | 2 |
+| 2 | 103 | 1 |
+
+Since payments 101 and 102 share a date, `payment_id` breaks the tie.
+
+## Related notes
+
+- [SQL joins reference](/Databases/sql-joins/)
+````
+
+The block between `---` lines is **frontmatter**. Starlight uses `title` for the page heading and `description` for page metadata. Start article sections at `##`. Give readers a question, one runnable example, the expected result, and an explanation of how to read it. Use fictional or public data and review copied queries, screenshots, and logs for private information before staging them. [Starlight authoring guide](https://starlight.astro.build/guides/authoring-content/)
+
+## 3. Add the sidebar link
+
+Open `astro.config.mjs` and find the `Databases` group inside `sidebar`. Add the `Window functions` item after `SQL joins reference`.
+
+```js title="astro.config.mjs"
+{ label: 'Databases', items: [
+  { label: 'Overview', link: '/Databases/' },
+  { label: 'SQL joins reference', link: '/Databases/sql-joins/' },
+  { label: 'Window functions', link: '/Databases/window-functions/' },
+] },
+```
+
+`label` is the text in the sidebar. `link` is the route, with the leading and trailing slash. If you also want the note listed on the Databases overview, open `src/content/docs/Databases/index.mdx` and add this line to the list.
+
+```md
+- [Window functions](/Databases/window-functions/)
+```
+
+For a new section, create its folder and `index.mdx`, then add a group with the same `label` and `items` structure. Add an overview link and any ready topic links. For an unfinished page that you want to preview locally, use `draft: true` in frontmatter and wait until it is ready to add public links. Production builds exclude drafts. [Sidebar configuration](https://starlight.astro.build/guides/sidebar/) · [Draft frontmatter](https://starlight.astro.build/reference/frontmatter/#draft)
+
+## Edit an existing part of the site
+
+| What you want to change | Where to edit |
+| --- | --- |
+| Article text, title, or summary | The page’s `.mdx` file in `src/content/docs/`. Change `title` or `description` at the top. |
+| About page | `src/content/docs/about.mdx` |
+| Homepage text, buttons, or topic cards | `src/components/ArcadeHome.astro`. Homepage metadata lives in `src/content/docs/index.mdx`. |
+| Sidebar names, links, and order | `sidebar` in `astro.config.mjs` |
+| Site name and browser icon | `title` and `favicon` in `astro.config.mjs` |
+| Fonts, palette, or callout styling | `src/styles/notebook.css` |
+| Image used in a note | Add a file under `public/assets/images/` and link to it using `/assets/images/filename.webp`. |
+
+For an existing article, edit the file in place to keep its public URL. Add a heading beneath the article’s title, use its link icon after previewing to copy the section URL, and link to it when a specific example is helpful. If you move or rename a published page, update the sidebar, overview, and internal links and plan a redirect for anyone using the old URL.
+
+## Make a technical note easier to read
+
+Pick a format based on what the reader needs to see. Use a table for input and output rows, a highlighted line for a gotcha worth noticing, and an exercise for something readers can try themselves.
+
+<Tabs>
+<TabItem label="Copy MDX">
+
+```mdx
+:::note[Context]
+`paid_at` is a date in this fictional dataset.
+:::
+
+:::caution[Check for ties]
+If two payments share a date, sort by `payment_id` as well.
+:::
+
+<mark>Check what one row represents.</mark>
+
+<details class="notebook-exercise">
+<summary>Try it</summary>
+
+Predict the numbers before removing `PARTITION BY`. Then run the query.
+
+</details>
+```
+
+</TabItem>
+<TabItem label="See the result">
+
+:::note[Context]
+`paid_at` is a date in this fictional dataset.
+:::
+
+:::caution[Check for ties]
+If two payments share a date, sort by `payment_id` as well.
+:::
+
+<mark>Check what one row represents.</mark>
+
+<details class="notebook-exercise">
+<summary>Try it</summary>
+
+Predict the numbers before removing `PARTITION BY`. Then run the query.
+
+</details>
+
+</TabItem>
+</Tabs>
+
+To add tabs like these, place the import after the frontmatter. Use one `TabItem` for each view. Keep blank lines around Markdown inside each tab so lists and code blocks render as expected.
+
+```mdx
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<Tabs>
+<TabItem label="Input rows">
+
+Show the fictional input table here.
+
+</TabItem>
+<TabItem label="Query result">
+
+Show the result table here.
+
+</TabItem>
+</Tabs>
+```
+
+For a screenshot you’ve placed under `public/assets/images/`, write `![Three sample payment rows](/assets/images/payment-rows.webp)` and replace the description and filename with your own. For a custom component, follow the import at the top of the SQL Joins or Data Map MDX file and remember that `../` paths are relative to the article. [SQL join lab](/Databases/sql-joins/#join-lab) · [Data pipeline walkthrough](/Data-Warehousing/how-data-gets-built/#from-source-to-report) · [Starlight components](https://starlight.astro.build/components/using-components/)
+
+## 4. Preview and check the build
+
+Use Node.js 24. Run `npm.cmd ci` on first setup or after `package-lock.json` changes, then start the dev server.
+
+```powershell
+node --version
+npm.cmd ci
+npm.cmd run dev
+```
+
+If you are using the portable Node copy in this workspace, run `.\.tools\node\node.exe --version` and use `.\.tools\node\npm.cmd` in place of `npm.cmd` in every command. Use the local address printed by Astro, usually `http://localhost:4321`. Open `/Databases/window-functions/` at that address and get to it again through **Databases → Window functions** in the sidebar.
+
+1. Check the title, headings, images, code copy, and relevant links. Run the example and compare its output with the article. Check the page at a narrow window width.
+2. Press **Ctrl+C** in the dev terminal. Run the production build and preview.
+
+```powershell
+npm.cmd run build
+npm.cmd run preview
+```
+
+Open the address printed by the preview command. Search for the note by title, then open the search result. Pagefind indexes the production build, so use this preview for search checks. When finished, press **Ctrl+C**.
+
+## 5. Commit and push
+
+From the repository root, review the files, then stage the new article and sidebar change by name. Add the overview or image to the staged changes if you used one. Check the staged names and diff before committing. The staged diff is what the commit will contain.
+
+```powershell
+git status --short --branch
+git add -- src/content/docs/Databases/window-functions.mdx astro.config.mjs
+git diff --cached --name-only
+git diff --cached
+```
+
+If an unrelated file appears in the staged list, run `git restore --staged --` followed by that file’s path. This leaves its local edits in place. Once the staged changes are ready, commit and push when you want the page to go public.
+
+```powershell
+git commit -m "Add window functions note"
+git status --short --branch
+git push origin main
+```
+
+## 6. Confirm that the page is live
+
+1. Open **Actions → Publish GitHub Pages** and select the run for your commit. The workflow installs dependencies, builds the site, and publishes the generated `dist/` folder. [Publish GitHub Pages workflow](https://github.com/willownguyen2111/willownguyen2111.github.io/actions/workflows/docs.yml)
+2. Wait for success. Open the live homepage and follow the sidebar to your article. For the example, the live address would be `https://willownguyen2111.github.io/Databases/window-functions/`. Check the title, examples, and search result on the published site. [Willow’s Universe](/)
+
+## Troubleshoot common issues
+
+| What you see | What to check |
+| --- | --- |
+| The page opens but is missing from the sidebar | Check `sidebar` in `astro.config.mjs` and save the file. Restart the dev server if the navigation stays stale. |
+| A new link returns 404 | Check the exact folder case, `.mdx` extension, and route spelling. Check that the page is ready for production and has no `draft: true` field. |
+| Astro reports an MDX error | Start with the filename and line number in the terminal. Check frontmatter indentation, matching code fences, and closing tags. Put literal code containing `{` or `<` in backticks. |
+| An image is missing | Check the filename and capitalization on disk. A file in `public/assets/images/` is served under `/assets/images/`. |
+| The page is missing from search | Rebuild and run the production preview, then search again. Check the page’s `draft` and `pagefind` frontmatter. |
+| Git rejects the push because the remote is ahead | Fetch with `git fetch origin main`, inspect `git status --short --branch`, and reconcile the incoming changes before pushing again. |
+| The workflow fails or the live page looks old | Open the run for your commit and read the first failed step. Fix, preview, and push a follow-up commit. If the run succeeded, refresh the live URL with **Ctrl+F5** and check the commit associated with the latest successful run. |

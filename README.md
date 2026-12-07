@@ -2,6 +2,8 @@
 
 An engineering notebook on data, systems, and what I learn along the way. Astro and Starlight build the MDX notes for GitHub Pages at [willownguyen2111.github.io](https://willownguyen2111.github.io).
 
+The [contributor guide](src/content/docs/contributor-guide.mdx) walks through a complete topic page, from creating the MDX file to checking the live deployment.
+
 ## Run locally
 
 Run these commands from the repository root in PowerShell with Node.js 24 installed.
